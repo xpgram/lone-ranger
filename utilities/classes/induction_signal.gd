@@ -11,7 +11,6 @@ class_name InductionSignal
 extends RefCounted
 
 
-# [TODO] Test this class that it even works.
 # [TODO] Give the signal method corrolaries appropriate names.
 
 
