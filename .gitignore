@@ -4,6 +4,7 @@
 
 # Project folder ignores
 exports/*
+scratch_pad/*
 
 # Tool Ignores
 .vscode/
