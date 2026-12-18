@@ -11,6 +11,10 @@ class_name InductionSignal
 extends RefCounted
 
 
+# [TODO] Test this class that it even works.
+# [TODO] Give the signal method corrolaries appropriate names.
+
+
 ## The default signal to wrap by this class if one is not given.
 signal _default_wrapped_signal();
 
