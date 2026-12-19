@@ -6,12 +6,16 @@
 ##
 ## You can also use this as an event gate that only opens after that event has occurred,
 ## such as when objects need to wait until a service has been created, but never need to
-## wait afterward.
+## wait afterward. [br]
+##
+## [note]The appropriate signal connection methods, due to name conflicts, have the word
+## 'induct' in them. Instead of 'connect()', use 'induct_connect()'; instead of 'emit()',
+## use 'induct_emit()'.[/note]
 class_name InductionSignal
 extends RefCounted
 
 
-# [TODO] Give the signal method corrolaries appropriate names.
+# [TODO] Test [note] and [warning] admonitions in 4.8
 
 
 ## The default signal to wrap by this class if one is not given.
@@ -38,9 +42,13 @@ func reset() -> void:
   _last_emitted_args = [];
 
 
-# [TODO] Give an appropriate name; write doc string
+## Connects the wrapped, induction signal to the specified [param callable]. Optional
+## flags can be also added to configure the connection’s behavior (see
+## Object.ConnectFlags constants). [br]
 ##
-func connect_(callable: Callable, flags := 0) -> void:
+## This method uses the wrapped signal's own connect() method, so see
+## [method Signal.connect] for more information.
+func induct_connect(callable: Callable, flags := 0) -> void:
   var connect_err_code := _signal.connect(callable, flags);
 
   if connect_err_code == OK and _was_emitted:
@@ -52,22 +60,23 @@ func connect_(callable: Callable, flags := 0) -> void:
       _signal.disconnect(callable);
 
 
-# [TODO] Give an appropriate name; write doc string
-##
-func is_connected_(callable: Callable) -> bool:
+## Returns `true` if the specified [param callable] is connect to this induction signal.
+func is_induct_connected(callable: Callable) -> bool:
   return _signal.is_connected(callable);
 
 
-# [TODO] Give an appropriate name; write doc string
-##
-func disconnect_(callable: Callable) -> void:
+## Disconnects the specified [param callable] from this induction signal. Does [b]not[/b]
+## generate an error if the connection did not exist.
+func induct_disconnect(callable: Callable) -> void:
   if _signal.is_connected(callable):
     _signal.disconnect(callable);
 
 
-# [TODO] Give an appropriate name; write doc string
-##
-func emit_(args := []) -> void:
+## Emits this induction signal. All [Callable]s connected to this signal will be
+## triggered. This method supports a variable number of arguments, but by the limitations
+## of GDScript, these must be expressed as an Array [param args]. Just make sure the call
+## signatures between the signal and these arguments match.
+func induct_emit(args := []) -> void:
   _last_emitted_args = args;
   _was_emitted = true;
   _signal.emit.callv(args);
