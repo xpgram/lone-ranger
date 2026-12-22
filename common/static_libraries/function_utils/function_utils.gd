@@ -15,6 +15,20 @@ static func callv_deferred(callable: Callable, args := []) -> void:
   defer_wrapper.call_deferred();
 
 
+## Returns a slice of the array [param params] that contains the first n arguments that
+## are not `null`. [br]
+##
+## This is useful for reducing long arrays of function arguments which contain null
+## padding values to shorter arrays of the "real" arguments being passed, allowing
+## [method Callable.callv] to support argument defaults when used in some [FunctionUtils]
+## decorator methods for other [Callable]s.
+static func reduce_params(params: Array) -> Array:
+  var first_null_idx := params.find(null);
+  if first_null_idx == -1:
+    first_null_idx = params.size();
+  return params.slice(0, first_null_idx);
+
+
 ## Returns a wrapper function for the [param callable] that, when called, invokes the
 ## [param callable] in a throttled context over an interval of [param time_sec] seconds. [br]
 ##
