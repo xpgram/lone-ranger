@@ -25,7 +25,7 @@ static func throttle(callable: Callable, time_sec: float) -> Callable:
 
     var call_record := _ThrottleCallRecord.new();
     call_record.callable = callable;
-    call_record.args = [a, b, c, d, e, f];
+    call_record.args = FunctionUtils.reduce_params([a, b, c, d, e, f]);
 
     # Update the dictionary listing with the most recent Callable (and its most recent
     # argument values).

@@ -28,9 +28,6 @@ static func callv_deferred(callable: Callable, args := []) -> void:
 ## [note] At most 6 parameters can be accomodated. A function that receives 7
 ## will likely result in errors.[/note] [br]
 ##
-## [warning]Parameter defaults are not supported. If a function can take 4 arguments, it
-## must be given all 4 or it will break.[/warning] [br]
-##
 ## [codeblock] Events.request_draw.connect(FunctionUtils.throttle(draw, 1 / 60.0)); [/codeblock]
 ##
 ## [tip]A throttle function can be used to condense requests to redraw the screen from all over
