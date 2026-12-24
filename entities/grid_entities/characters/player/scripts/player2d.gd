@@ -3,31 +3,21 @@ class_name Player2D
 extends GridEntity
 
 
-# [TODO] Events has setup stages. Or should these go in GameManager if it's an autoload?
-#     Events.initialized
-#     Events.connect_signals
-#     Events.ready
-#     Events.???
-#     An argument in favor of putting this in GameManager is that we can have a series of once-emitter objects
-#     that objects can await, or they can check if it was already emitted, and if so, proceed immediately.
-#     i.e., for objects that are initialized later.
-#     [TODO] OnceSignal
-#         connect(func) -> adds to list to run when emit() is called, or if it was, run it now.
-#             I can probably route this function to an actual signal, to cut down on overhead.
-#         reset() -> unset the has-been-called flag.
-#     Listens to Player2D for death events to reset stuff.
+# [TODO] Finish refactoring Player2D to be less of a junk-drawer.
+
+# [TODO] Some kind of GameManager global.
+#     If TurnManager manages the turn system,
+#     GameManager manages the... game state, I guess.
+#     Specifically, it listens for player death events and plays the appropriate
+#     game over / start over sequence.
 # [TODO] Player2D, Camera, and UI are separated inside PlayerModule for now, just to keep things simple.
 # [TODO] Later, PlayerModule is dissolved.
 
 
-# [TODO] Finish refactoring Player2D to be less of a junk-drawer.
-# [TODO] Think about how to separate PlayablePlayer2D from DirectablePlayer2D.
-#     "Directable" meaning the copies. They don't need to know about any "camera", for
-#     instance.
 # [TODO] Make sure each use of 'subsystem' first checks that subsystem exists.
 #     Copied players have the attribute mirror_entity and have no subsystem package (== null).
-# [TODO] Break off methods irrelevant to Player2D into this PlayerInterface, and also
-#     submodules like animation controller as needed.
+#     Alternatively, try to reframe these calls as events that don't actually need to know
+#     anything about that subsystem.
 # [TODO] (Try to) break off methods relevant to Player2D but irrelevant to Player2D-copies
 #     into submodules and such.
 # [TODO] Add a get_action_from_input(input: PlayerInputStruct) -> FieldActionSchedule
@@ -38,7 +28,7 @@ extends GridEntity
 # [TODO] _unhandled_input and _on_move_input both do some preliminary checking, and
 #     eventually route their input into this _get_action_from_input(), then emit the
 #     field_action_declared() signal with the result, if it wasn't null.
-#     The PlayerInputStruct they created as part of this process is stored... somewhere.
+#     The PlayerInputStruct they created as part of this process is stored in a Store. Yay.
 #     A child node that adds itself to a public Group, maybe.
 # [TODO] Add a replay_saved_action() that is similar to _unhandled_input and
 #     _on_move_input, but takes its struct from the public store. Naturally, this method
