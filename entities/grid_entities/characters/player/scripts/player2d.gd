@@ -3,6 +3,23 @@ class_name Player2D
 extends GridEntity
 
 
+# [TODO] Events has setup stages. Or should these go in GameManager if it's an autoload?
+#     Events.initialized
+#     Events.connect_signals
+#     Events.ready
+#     Events.???
+#     An argument in favor of putting this in GameManager is that we can have a series of once-emitter objects
+#     that objects can await, or they can check if it was already emitted, and if so, proceed immediately.
+#     i.e., for objects that are initialized later.
+#     [TODO] OnceSignal
+#         connect(func) -> adds to list to run when emit() is called, or if it was, run it now.
+#             I can probably route this function to an actual signal, to cut down on overhead.
+#         reset() -> unset the has-been-called flag.
+#     Listens to Player2D for death events to reset stuff.
+# [TODO] Player2D, Camera, and UI are separated inside PlayerModule for now, just to keep things simple.
+# [TODO] Later, PlayerModule is dissolved.
+
+
 # [TODO] Finish refactoring Player2D to be less of a junk-drawer.
 # [TODO] Think about how to separate PlayablePlayer2D from DirectablePlayer2D.
 #     "Directable" meaning the copies. They don't need to know about any "camera", for
@@ -28,13 +45,19 @@ extends GridEntity
 #     is for the player-copies.
 
 
-# [TODO] Create a 3D mockup that is mega simplified. No Grid, no collision, yes controls
-#     that warp you in a grid-like fashion.
-#     Use 2D billboards for characters (yourself, enemies), and use the floor textures on
-#     3D models.
-#     Port over the pixelation and color shader stuff, too.
-#     See how it feels to look at the game in 3D.
-#     I imagine it feeling a bit like Pokemon gen 4 and 5.
+# [TODO] Mockup for decoupling UI controls from the Player object:
+# - In a lot of cases, the UI doesn't need to be explicitly controlled. It can simply
+#   take guidance, like "entering dusty place" to trigger dust particle lense effects.
+# - In the Death and Sleep cases:
+#   - Player2D emits a global event: Events.player_died(index = 1)
+#     or Events.player_asleep(index = 1)
+#     (index is the player number, which is always 1 for a single player game.)
+#   - A game manager somewhere listens for these global events and coordinates the
+#     blackout, board reset and player reset procedures.
+#     Then, it triggers the black-in.
+#   - The Player state, we can imagine, resumes control now, proceeding from the wake_up
+#     state to the idle one. And now we are playing just as we were without the Player2D
+#     ever having to ask the screen to fade out or anything.
 
 
 ## Emitted when an action the player would like to perform has been chosen.
