@@ -1,6 +1,6 @@
-## An extension of [Store] specific to boolean values.
+## An extension of [StoreVariant] specific to boolean values.
 class_name StoreBool
-extends Store
+extends StoreVariant
 
 
 func get_value_async() -> bool:

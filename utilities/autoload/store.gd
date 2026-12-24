@@ -1,5 +1,6 @@
-## The global Store bus.
+## The global StoreVariant bus.
 extends Node
 
 
-var player_created := ObjectStore.new();
+## A value holding the current player object.
+var player_created := StoreObject.new();

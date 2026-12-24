@@ -1,6 +1,6 @@
-## An extension of [Store] specific to integer values.
+## An extension of [StoreVariant] specific to integer values.
 class_name StoreInt
-extends Store
+extends StoreVariant
 
 
 func get_value_async() -> int:

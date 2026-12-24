@@ -1,6 +1,6 @@
-## An extension of [Store] specific to String values.
+## An extension of [StoreVariant] specific to String values.
 class_name StoreString
-extends Store
+extends StoreVariant
 
 
 func get_value_async() -> String:

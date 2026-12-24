@@ -1,6 +1,6 @@
-## An extension of [Store] specific to float values.
+## An extension of [StoreVariant] specific to float values.
 class_name StoreFloat
-extends Store
+extends StoreVariant
 
 
 func get_value_async() -> float:
