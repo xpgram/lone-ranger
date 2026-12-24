@@ -146,15 +146,31 @@ func _exit_tree() -> void:
 
 ## Delegates an [InputEvent] to the object's current state handler for inputs.
 func _unhandled_input(event: InputEvent) -> void:
+  # [FIXME] Finish rewriting this to use PlayerInputEvent
   var state := _state_machine.get_state() as PlayerState;
   state.input(event);
+
+  if (
+    event is InputEventAction
+    and not is_controlled_copy()
+  ):
+    # [TODO] Do some pruning so that only Player-relevant actions update the Store value.
+    var player_input := PlayerInputEvent.new();
+    player_input.pressed_action = event.action;
+    Store.last_player_input_event.value = player_input;
 
 
 ## Delegates an input [Vector2i] to the object's current state handler for movement
 ## inputs.
 func _on_move_input(input_vector: Vector2i) -> void:
+  # [FIXME] Finish rewriting this to use PlayerInputEvent
   var state := _state_machine.get_state() as PlayerState;
   state.move_input(input_vector);
+
+  if not is_controlled_copy():
+    var player_input := PlayerInputEvent.new();
+    player_input.move_vector = input_vector;
+    Store.last_player_input_event.value = player_input;
 
 
 ## Builds the Player2D state machine out of its state-related functions.
@@ -243,7 +259,7 @@ func _connect_to_ui_subsystems() -> void:
 ## Adds this object to one of the global Stores intended to track it, notifying listeners
 ## of this object's existence.
 func _add_self_to_global_stores() -> void:
-  if has_attribute(GridEntityAttributes.mirror_entity):
+  if is_controlled_copy():
     Store.player_copy_entities.append(self);
   else:
     Store.player_object.value = self;
@@ -252,7 +268,7 @@ func _add_self_to_global_stores() -> void:
 ## Removes this object from whichever global Store is tracking it.
 func _remove_self_from_global_stores() -> void:
   if (
-    has_attribute(GridEntityAttributes.mirror_entity)
+    is_controlled_copy()
     and Store.player_copy_entities.is_assigned()
   ):
     Store.player_copy_entities.erase(self);
@@ -262,6 +278,11 @@ func _remove_self_from_global_stores() -> void:
 ## such as a minigame QTE, some complicated animation, etc.
 func affairs_settled_async() -> void:
   await _busy_lock.until_all_unlocked_async();
+
+
+## Returns true if this Player2D is a copy-entity of the main player object.
+func is_controlled_copy() -> bool:
+  return has_attribute(GridEntityAttributes.mirror_entity);
 
 
 # [TODO] Could this be a part of the animation submodule?
