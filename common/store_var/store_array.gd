@@ -78,13 +78,18 @@ func has(value: Variant) -> bool:
 ## Self-assigns a list to insert into if one doesn't exist.
 @warning_ignore("shadowed_variable_base_class")
 func insert(position: int, value: Variant) -> int:
+  var was_assigned := self.is_assigned();
+
   var self_array: Array = (
-    self.value if self.is_assigned()
+    self.value if was_assigned
     else []
   );
 
   var err = self_array.insert(position, value);
   self.value = self_array;
+
+  if was_assigned:
+    notify_listeners();
 
   return err;
 
