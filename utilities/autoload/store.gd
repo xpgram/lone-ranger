@@ -7,3 +7,6 @@ var player_object := StoreObject.new();
 
 ## A list of all mirror-copy Player objects currently in play.
 var player_copy_entities := StoreArray.new([]);
+
+## The last input event received from the player.
+var last_player_input_event := StoreObject.new(PlayerInputEvent.new());

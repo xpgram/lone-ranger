@@ -22,9 +22,6 @@ extends GridEntity
 #     into submodules and such.
 # [TODO] Add a get_action_from_input(input: PlayerInputStruct) -> FieldActionSchedule
 #   - This may return null.
-#   - PlayerInputStruct has two fields:
-#       - pressed_action: StringName ("interact", "cancel", "open_menu", etc.)
-#       - move_vector: Vector2i
 # [TODO] _unhandled_input and _on_move_input both do some preliminary checking, and
 #     eventually route their input into this _get_action_from_input(), then emit the
 #     field_action_declared() signal with the result, if it wasn't null.
