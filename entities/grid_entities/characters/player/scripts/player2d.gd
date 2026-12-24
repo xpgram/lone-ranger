@@ -150,6 +150,11 @@ func _ready() -> void:
   _assemble_machine_states();
   _connect_signals();
   _set_starting_values();
+  _add_self_to_global_stores();
+
+
+func _exit_tree() -> void:
+  _remove_self_from_global_stores();
 
 
 ## Delegates an [InputEvent] to the object's current state handler for inputs.
@@ -247,6 +252,23 @@ func _connect_to_ui_subsystems() -> void:
 
   subsystem.dialogue_bubble.dialogue_closed.connect(_on_dialogue_bubble_closed);
 
+
+## Adds this object to one of the global Stores intended to track it, notifying listeners
+## of this object's existence.
+func _add_self_to_global_stores() -> void:
+  if has_attribute(GridEntityAttributes.mirror_entity):
+    Store.player_copy_entities.append(self);
+  else:
+    Store.player_object.value = self;
+
+
+## Removes this object from whichever global Store is tracking it.
+func _remove_self_from_global_stores() -> void:
+  if (
+    has_attribute(GridEntityAttributes.mirror_entity)
+    and Store.player_copy_entities.is_assigned()
+  ):
+    Store.player_copy_entities.erase(self);
 
 
 ## Returns if or when the player object is no longer busy handling an unstable state,
