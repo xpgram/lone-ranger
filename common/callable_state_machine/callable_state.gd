@@ -80,20 +80,26 @@
 ##
 ## The behavior and number of role functions [CallableState] has can be modified,
 ## naturally, by extending the class. If we wanted to add a physics_process step in
-## addition to the normal process step, we might do so like this:
+## addition to the normal process step, as well as a method that returns a Vector3
+## when receiving player stick input, we might do so like this:
 ## [codeblock]
 ##  class KinematicState extends CallableState:
 ##      func _get_role_keywords() -> Array[StringName]:
 ##          return super._get_role_keywords() + ([
-##                &'physics'
+##                &'physics',
+##                &'get_movement_force',
 ##          ] as Array[StringName]);
 ##
 ##      func physics_process(delta: float) -> void:
 ##          _call_role_func(&'physics', [delta]);
 ##
+##      func get_movement_force(move_input: Vector2) -> Vector3:
+##          return _call_role_func(&'get_movement_force', [move_input]);
+##
 ##  # In the "Kinematic" object's physics step:
 ##  func _physics_process(delta: float) -> void:
 ##      var state := state_machine.get_state() as KinematicState;
+##      velocity = state.get_movement_force(Input.get_move_input());
 ##      state.physics_process(delta);
 ## [/codeblock]
 ##
@@ -137,7 +143,8 @@ var _machine_key: Variant;
 ## separate them from the state's name. [br]
 ##
 ## The default role keywords are 'enter', 'exit', 'process', and 'input', but more may be
-## added by extending this class and overriding [method _get_role_keywords]. [br]
+## added by extending this class and overriding [method _get_role_keywords]. This includes
+## the ability to add role keywords that return values. [br]
 ##
 ## The "default role" is special and does not actually require a keyword. By default, this
 ## is 'enter', and is intended to reduce the noise of state switch requests. [br]
@@ -163,21 +170,27 @@ func _init(functions: Array[Callable], state_key: Variant = null) -> void:
 ## into their state callback roles. [br]
 ##
 ## If you are overriding the available keywords, you will need to provide new accessor
-## functions for them. Here's an example which adds a physics_process step to the standard
-## set:
+## functions for them. Here's an example which adds a physics_process step and a
+## get_movement_force method to the standard set:
+##
 ## [codeblock]
 ##  class KinematicState extends CallableState:
 ##      func _get_role_keywords() -> Array[StringName]:
 ##          return super._get_role_keywords() + ([
-##                &'physics'
+##                &'physics',
+##                &'get_movement_force',
 ##          ] as Array[StringName]);
 ##
 ##      func physics_process(delta: float) -> void:
 ##          _call_role_func(&'physics', [delta]);
 ##
+##      func get_movement_force(move_input: Vector2) -> Vector3:
+##          return _call_role_func(&'get_movement_force', [move_input]);
+##
 ##  # In the "Kinematic" object's physics step:
 ##  func _physics_process(delta: float) -> void:
 ##      var state := state_machine.get_state() as KinematicState;
+##      velocity = state.get_movement_force(Input.get_move_input());
 ##      state.physics_process(delta);
 ## [/codeblock]
 func _get_role_keywords() -> Array[StringName]:
@@ -256,18 +269,22 @@ func _set_state_machine_key(state_key: Variant, methods: Dictionary[StringName, 
     + "the machine-key behavior function is not defined.");
 
 
-## Calls the behavior function associated with [param func_key], if it exists.
-func _call_role_func(func_key: StringName, arguments: Array = []) -> void:
+## Calls the behavior function associated with [param func_key], if it exists. [br]
+##
+## This method returns any values that the behavior function does.
+func _call_role_func(func_key: StringName, arguments: Array = []) -> Variant:
   if not _methods.has(func_key):
-    return;
-  _methods.get(func_key).callv(arguments);
+    return null;
+  return _methods.get(func_key).callv(arguments);
 
 
-## Calls and awaits the behavior function associated with [param func_key], if it exists.
-func _call_role_func_async(func_key: StringName, arguments: Array = []) -> void:
+## Calls and awaits the behavior function associated with [param func_key], if it exists. [br]
+##
+## ## This method returns any values that the behavior function does.
+func _call_role_func_async(func_key: StringName, arguments: Array = []) -> Variant:
   if not _methods.has(func_key):
-    return;
-  await _methods.get(func_key).callv(arguments);
+    return null;
+  return await _methods.get(func_key).callv(arguments);
 
 
 ## Returns the key used by [CallableStateMachine] to refer to this state in its records.
