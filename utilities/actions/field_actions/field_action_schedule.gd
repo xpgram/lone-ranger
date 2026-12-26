@@ -16,3 +16,8 @@ func _init(
 ) -> void:
   self.action = action;
   self.playbill = playbill;
+
+
+## Returns true if this [FieldActionSchedule] is executable, i.e., not `null`.
+func is_valid() -> bool:
+  return action != FieldActionList.null_action;
