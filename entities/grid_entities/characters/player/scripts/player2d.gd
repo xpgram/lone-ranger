@@ -144,33 +144,33 @@ func _exit_tree() -> void:
   _remove_self_from_global_stores();
 
 
+# [TODO] Consider moving this to the FocusableControl to declutter Player2D.
+#    Player2D can still have an on_player_input() method, I guess.
 ## Delegates an [InputEvent] to the object's current state handler for inputs.
 func _unhandled_input(event: InputEvent) -> void:
-  # [FIXME] Finish rewriting this to use PlayerInputEvent
-  var state := _state_machine.get_state() as PlayerState;
-  state.input(event);
-
   if (
     event is InputEventAction
     and not is_controlled_copy()
   ):
-    # [TODO] Do some pruning so that only Player-relevant actions update the Store value.
-    var player_input := PlayerInputEvent.new();
-    player_input.pressed_action = event.action;
+    var player_input := PlayerInputEvent.create_button(event.action);
     Store.last_player_input_event.value = player_input;
 
+    var action_schedule := get_action_from_player_input(player_input);
+    if action_schedule.is_valid():
+      action_declared.emit(action_schedule, false);
 
+
+# [TODO] Consider moving this to the FocusableControl to declutter Player2D.
 ## Delegates an input [Vector2i] to the object's current state handler for movement
 ## inputs.
 func _on_move_input(input_vector: Vector2i) -> void:
-  # [FIXME] Finish rewriting this to use PlayerInputEvent
-  var state := _state_machine.get_state() as PlayerState;
-  state.move_input(input_vector);
-
   if not is_controlled_copy():
-    var player_input := PlayerInputEvent.new();
-    player_input.move_vector = input_vector;
+    var player_input := PlayerInputEvent.create_move_vector(input_vector);
     Store.last_player_input_event.value = player_input;
+
+    var action_schedule := get_action_from_player_input(player_input);
+    if action_schedule.is_valid():
+      action_declared.emit(action_schedule, false);
 
 
 ## Builds the Player2D state machine out of its state-related functions.
@@ -178,8 +178,8 @@ func _assemble_machine_states() -> void:
   _state_machine.add_states([
     PlayerState.new([
       _state_idle,
-      _state_idle__input,
-      _state_idle__move_input,
+      _state_idle__get_input_action,
+      _state_idle__get_move_action,
     ]),
     PlayerState.new([
       _state_injured,
@@ -283,6 +283,21 @@ func affairs_settled_async() -> void:
 ## Returns true if this Player2D is a copy-entity of the main player object.
 func is_controlled_copy() -> bool:
   return has_attribute(GridEntityAttributes.mirror_entity);
+
+
+# [TODO] Sort this method in this script.
+##
+func get_action_from_player_input(event: PlayerInputEvent) -> FieldActionSchedule:
+  var state := _state_machine.get_state() as PlayerState;
+  var action_schedule: FieldActionSchedule;
+
+  if event.action:
+    action_schedule = state.get_input_action(event.action, event.modifiers);
+
+  elif event.move_vector != Vector2i.ZERO:
+    action_schedule = state.get_move_action(event.move_vector, event.modifiers);
+
+  return action_schedule;
 
 
 # [TODO] Could this be a part of the animation submodule?
@@ -629,39 +644,44 @@ func _state_idle() -> void:
   trigger_idle_animation_state();
 
 
-func _state_idle__input(event: InputEvent) -> void:
+# [TODO] Filter some actions by is_controlled_copy() (ex: open_action_menu)
+func _state_idle__get_input_action(pressed_action: StringName, modifiers: Array[StringName]) -> FieldActionSchedule:
+  var action_schedule := PlayerInputUtils.get_null_action(self);
+
   if not subsystem or not subsystem.focus_node.has_focus():
-    return;
+    return action_schedule;
 
-  elif Input.is_action_pressed('brace'):
-    if event.is_action_pressed('interact'):
-      var action_schedule := PlayerInputUtils.get_brace_interact_action(self);
-      if action_schedule.action != FieldActionList.null_action:
-        action_declared.emit(action_schedule, false);
-      subsystem.focus_node.accept_event();
+  # Get the appropriate action schedule.
+  if modifiers.has(&'brace'):
+    if pressed_action == &'interact':
+      action_schedule = PlayerInputUtils.get_brace_interact_action(self);
 
-  elif event.is_action_pressed('interact'):
-    var action_schedule := PlayerInputUtils.get_interact_action(self);
-    if action_schedule.action != FieldActionList.null_action:
-      action_declared.emit(action_schedule, false);
-    subsystem.focus_node.accept_event();
+  elif pressed_action == &'interact':
+    action_schedule = PlayerInputUtils.get_interact_action(self);
 
-  elif event.is_action_pressed('open_action_menu'):
+  elif pressed_action == &'open_action_menu':
     subsystem.command_menu.open_from_start();
     subsystem.focus_node.accept_event();
 
-  elif event.is_action_pressed('inspect'):
-    var action_schedule := PlayerInputUtils.get_inspect_action(self);
-    if action_schedule.action != FieldActionList.null_action:
-      action_declared.emit(action_schedule, false);
+  elif pressed_action == &'inspect':
+    action_schedule = PlayerInputUtils.get_inspect_action(self);
+
+  # Validate and return the action schedule.
+  if action_schedule.is_valid():
     subsystem.focus_node.accept_event();
 
+  return action_schedule;
 
-func _state_idle__move_input(input_vector: Vector2i) -> void:
-  if Input.is_action_pressed('brace'):
-    action_declared.emit(PlayerInputUtils.get_brace_dpad_action(self, input_vector), false);
+
+func _state_idle__get_move_action(input_vector: Vector2i, modifiers: Array[StringName]) -> FieldActionSchedule:
+  var action_schedule := PlayerInputUtils.get_null_action(self);
+
+  if modifiers.has(&'brace'):
+    action_schedule = PlayerInputUtils.get_brace_dpad_action(self, input_vector);
   else:
-    action_declared.emit(PlayerInputUtils.get_dpad_action(self, input_vector), false);
+    action_schedule = PlayerInputUtils.get_dpad_action(self, input_vector);
+
+  return action_schedule;
 
 
 ## The injured state handles player flinch animations and input suspension after losing HP.
@@ -815,8 +835,14 @@ func _state_sleep() -> void:
 class PlayerState extends CallableState:
   func _get_role_keywords() -> Array[StringName]:
     return super._get_role_keywords() + ([
-      &'move_input'
+      &'get_input_action',
+      &'get_move_action',
     ] as Array[StringName]);
 
-  func move_input(vector: Vector2i) -> void:
-    _call_role_func(&'move_input', [vector]);
+  ## @nullable [br]
+  func get_input_action(pressed_action: StringName, modifiers: Array[StringName]) -> FieldActionSchedule:
+    return _call_role_func(&'get_input_action', [pressed_action, modifiers]);
+
+  ## @nullable [br]
+  func get_move_action(input_vector: Vector2i, modifiers: Array[StringName]) -> FieldActionSchedule:
+    return _call_role_func(&'get_move_action', [input_vector, modifiers]);
