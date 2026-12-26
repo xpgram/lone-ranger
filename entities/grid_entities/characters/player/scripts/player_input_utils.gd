@@ -9,6 +9,18 @@
 class_name PlayerInputUtils
 
 
+## Returns the [FieldActionSchedule] for a null action.
+static func get_null_action(player: Player2D) -> FieldActionSchedule:
+  return FieldActionSchedule.new(
+    FieldActionList.null_action,
+    FieldActionPlaybill.new(
+      player,
+      player.grid_position,
+      player.faced_direction,
+    ),
+  );
+
+
 ## Returns the [FieldActionSchedule] for a Wait action respective to [param player].
 static func get_wait_action(player: Player2D) -> FieldActionSchedule:
   return FieldActionSchedule.new(
