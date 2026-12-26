@@ -11,7 +11,7 @@ var action: StringName;
 var move_vector: Vector2i;
 
 ## The name of an active modifier-action that affects this input event.
-var action_modifier: StringName;
+var modifiers := [] as Array[StringName];
 
 
 ## Returns a [PlayerInputEvent] representing the [param pressed] button-action input
@@ -37,6 +37,6 @@ static func create(pressed: StringName, dir: Vector2i) -> PlayerInputEvent:
   event.move_vector = dir;
 
   if Input.is_action_pressed('brace'):
-    event.action_modifier = &'brace';
+    event.modifiers.append(&'brace');
 
   return event;
