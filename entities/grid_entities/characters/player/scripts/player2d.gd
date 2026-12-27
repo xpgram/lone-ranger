@@ -655,14 +655,19 @@ func _state_idle__get_input_action(pressed_action: StringName, modifiers: Array[
     return action_schedule;
 
   # Get the appropriate action schedule.
-  if modifiers.has(&'brace'):
-    if pressed_action == &'interact':
+  if (
+    modifiers.has(&'brace')
+    and pressed_action == &'interact'
+  ):
       action_schedule = PlayerInputUtils.get_brace_interact_action(self);
 
   elif pressed_action == &'interact':
     action_schedule = PlayerInputUtils.get_interact_action(self);
 
-  elif pressed_action == &'open_action_menu':
+  elif (
+    pressed_action == &'open_action_menu'
+    and not is_controlled_copy()
+  ):
     subsystem.command_menu.open_from_start();
     subsystem.focus_node.accept_event();
 
