@@ -77,6 +77,8 @@ extends Resource
 ## #  Your menu wouldn't specifically call out that you can investigate options, but it
 ## #  doesn't seem to hard to discover, either; you have a dedicated "thoughts" button.
 ## #  Key items would still "thoughts" on fail, though, of course. Maybe as a hint, even.
+##
+## # [TODO] For later: this shouldn't be a String, it should be a Dialogue script reference.
 @export_multiline var action_hint: String;
 
 
@@ -84,6 +86,14 @@ extends Resource
 ## The Partial Time cost for this action. In addition to animations that must be sat
 ## through, this number will be subtracted from the player's inaction timer when used.
 @export_range(0, 15, 3.75) var action_time_cost: float = PartialTime.FULL;
+
+
+## Whether this [FieldAction] can be performed by [GridObject]s that are not [Player2D]s.
+@export var is_performable_by_non_players := false;
+
+## Whether this [FieldAction] can be performed by [Player2D]s that are not directly
+## controlled by the player. "Mirror copy" entities, as they're known.
+@export var is_performable_by_player_copies := false;
 
 
 @export_group('Icons')
