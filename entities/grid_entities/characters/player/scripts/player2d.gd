@@ -644,7 +644,10 @@ func _state_idle() -> void:
   trigger_idle_animation_state();
 
 
-# [TODO] Filter some actions by is_controlled_copy() (ex: open_action_menu)
+# [TODO] For each get_input_action and get_move_action:
+#    Update to the new function signature.
+#    Filter some actions by is_controlled_copy() (ex: open_action_menu).
+
 func _state_idle__get_input_action(pressed_action: StringName, modifiers: Array[StringName]) -> FieldActionSchedule:
   var action_schedule := PlayerInputUtils.get_null_action(self);
 
