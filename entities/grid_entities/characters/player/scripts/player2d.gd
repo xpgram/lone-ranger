@@ -659,7 +659,7 @@ func _state_idle__get_input_action(pressed_action: StringName, modifiers: Array[
     modifiers.has(&'brace')
     and pressed_action == &'interact'
   ):
-      action_schedule = PlayerInputUtils.get_brace_interact_action(self);
+    action_schedule = PlayerInputUtils.get_brace_interact_action(self);
 
   elif pressed_action == &'interact':
     action_schedule = PlayerInputUtils.get_interact_action(self);
