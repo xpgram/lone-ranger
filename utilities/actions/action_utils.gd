@@ -26,6 +26,15 @@ static func cell_is_wall(cell: Grid.Cell) -> bool:
   return cell.tile_data.geometry_type == CellTerrainData.GeometryType.Wall;
 
 
+## Returns true if [param entity] is the main, playable [Player2D] instance. Specifically
+## returns false if [param entity] is a [Player2D] but only a copy-entity.
+static func entity_is_main_player(entity: GridObject) -> bool:
+  return (
+    entity is Player2D
+    and not entity.is_controlled_copy()
+  );
+
+
 ## Returns a list of [GridEntity] objects that are collidable or obstructing at
 ## [param place] on the Grid. If provided, [param self_entity] will be excluded from the
 ## returned list.
@@ -144,6 +153,7 @@ static func get_path_to_target(
   return path;
 
 
+# [FIXME] This is being phased out, probably, for the player Store value.
 ## @nullable [br]
 ## Returns the player instance if it has been added to the scene. If no player is found,
 ## returns null instead.
