@@ -285,6 +285,17 @@ func is_controlled_copy() -> bool:
   return has_attribute(GridEntityAttributes.mirror_entity);
 
 
+## Returns a [Vector2i] representing a player input after its direction has been adjusted
+## according to the [Player2D]'s attributes and status effects.
+func _apply_movement_input_inversions(input_vector: Vector2i) -> Vector2i:
+  if is_controlled_copy():
+    # [TODO] Figure out the mirror-direction before applying any inversions.
+    #    Right now we're just flipping both.
+    input_vector = -input_vector;
+
+  return input_vector;
+
+
 # [TODO] Sort this method in this script.
 ##
 func get_action_from_player_input(event: PlayerInputEvent) -> FieldActionSchedule:
@@ -295,7 +306,8 @@ func get_action_from_player_input(event: PlayerInputEvent) -> FieldActionSchedul
     action_schedule = state.get_input_action(event.action, event.modifiers);
 
   elif event.move_vector != Vector2i.ZERO:
-    action_schedule = state.get_move_action(event.move_vector, event.modifiers);
+    var input_vector := _apply_movement_input_inversions(event.move_vector);
+    action_schedule = state.get_move_action(input_vector, event.modifiers);
 
   return action_schedule;
 
@@ -643,8 +655,6 @@ func _send_player_back_to_checkpoint() -> void:
 func _state_idle() -> void:
   trigger_idle_animation_state();
 
-
-# [TODO] Filter actions by is_controlled_copy via their own can_perform functions.
 
 func _state_idle__get_input_action(pressed_action: StringName, modifiers: Array[StringName]) -> FieldActionSchedule:
   var action_schedule := PlayerInputUtils.get_null_action(self);
