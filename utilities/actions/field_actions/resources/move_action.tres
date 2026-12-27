@@ -7,4 +7,6 @@ script = ExtResource("1_sgdw5")
 action_uid = &"move"
 action_name = "Move"
 action_description = "Move one tile on the field."
+is_performable_by_non_players = true
+is_performable_by_player_copies = true
 metadata/_custom_type_script = "uid://b1we8bvlckfot"

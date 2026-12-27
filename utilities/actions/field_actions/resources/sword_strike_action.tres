@@ -7,3 +7,4 @@ script = ExtResource("1_jbqay")
 action_uid = &"sword_strike"
 action_name = "Sword"
 action_description = "Attack with your claymore.	"
+is_performable_by_player_copies = true

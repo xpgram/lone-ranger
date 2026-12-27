@@ -8,4 +8,6 @@ action_uid = &"push"
 action_name = "Push"
 action_description = "Move a target one tile over."
 action_time_cost = 15.0
+is_performable_by_non_players = true
+is_performable_by_player_copies = true
 metadata/_custom_type_script = "uid://cr14jkqg2alan"

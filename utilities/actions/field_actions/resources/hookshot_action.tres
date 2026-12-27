@@ -8,4 +8,5 @@ action_uid = &"hookshot"
 action_name = "Hookshot"
 action_description = "Extends a chain rope with a metal head that can attach to objects."
 action_time_cost = 7.5
+is_performable_by_player_copies = true
 metadata/_custom_type_script = "uid://7prl5havckgd"
