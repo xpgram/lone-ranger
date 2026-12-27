@@ -5,13 +5,13 @@ class_name Rest_FieldAction
 extends FieldAction
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   var is_player := (playbill.performer is Player2D);
   var is_targeting_self := (playbill.performer.grid_position == playbill.target_position);
   return is_player and is_targeting_self;
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   var actor := playbill.performer;
 
   if actor is Player2D:

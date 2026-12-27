@@ -141,10 +141,19 @@ func get_variable_action_time_cost() -> float:
   return action_time_cost;
 
 
-## Given a performing actor and a cast-to position, returns True if this action can be
+## Given a performing actor and a cast-to position, returns `true` if this action can be
 ## successfully performed. Useful for doing preflight checks that may end up diverting
 ## input into other actions, such as how a Move input can also trigger a Spin or a Push.
-@abstract func can_perform(playbill: FieldActionPlaybill) -> bool;
+func can_perform(playbill: FieldActionPlaybill) -> bool:
+  var actor := playbill.performer;
+
+  if (
+    not is_performable_by_non_players and actor is not Player2D
+    or not is_performable_by_player_copies and (actor as Player2D).is_controlled_copy()
+  ):
+    return false;
+
+  return _can_perform(playbill);
 
 
 ## Given a performing actor and a cast-to position, coordinate the animation and ratify
@@ -153,4 +162,20 @@ func get_variable_action_time_cost() -> float:
 ## Returns a boolean indicating whether the action was successfully carried out. A result
 ## of false generally means the [FieldAction] had no effects on the game board and may be
 ## discarded.
-@abstract func perform_async(playbill: FieldActionPlaybill) -> bool;
+func perform_async(playbill: FieldActionPlaybill) -> bool:
+  return _perform_async(playbill);
+
+
+## Returns true if the playbill's contents represent a context that this [FieldAction]
+## may be successfully executable. [br]
+##
+## Preflight checks, such as "must target a GridEntity" or "cannot target a Wall",
+## should be verified here.
+@abstract func _can_perform(playbill: FieldActionPlaybill) -> bool;
+
+
+## Coordinates and executes the animation and effects of this [FieldAction]. [br]
+##
+## Returns true if the action was successfully executed, or false if the action failed
+## for some reason, such as being intercepted.
+@abstract func _perform_async(playbill: FieldActionPlaybill) -> bool;

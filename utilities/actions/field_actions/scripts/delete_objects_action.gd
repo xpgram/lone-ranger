@@ -7,12 +7,12 @@ extends FieldAction
 const _scene_cast_audio := preload('uid://dje6ncwpv7kxg');
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   var grid_objects := Grid.get_objects(playbill.target_position);
   return grid_objects.any(_object_is_deletable);
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   ActionUtils.play_cast_animation(playbill.performer, playbill.orientation);
   AudioBus.play_audio_scene(_scene_cast_audio);
 

@@ -19,9 +19,11 @@ const scene_cast_audio := preload('uid://dje6ncwpv7kxg');
 @export var _can_secret_knock := true;
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   var answer := false;
 
+  # There are different kinds of push: with your arms, and via a spell.
+  # Both require slightly different algorithms for how they should be performed.
   match action_type:
     Enums.FieldActionType.Ability:
       answer = _can_perform_ability(playbill);
@@ -61,7 +63,7 @@ func _can_perform_magic(playbill: FieldActionPlaybill) -> bool:
   );
 
 
-func perform_async(playbill: FieldActionPlaybill,) -> bool:
+func _perform_async(playbill: FieldActionPlaybill,) -> bool:
   var answer := false;
 
   match action_type:

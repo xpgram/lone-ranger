@@ -2,12 +2,12 @@ class_name Inspect_FieldAction
 extends FieldAction
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   var entities := Grid.get_entities(playbill.performer.faced_position);
   return entities.any(func (entity: GridEntity): return entity.is_inspectable);
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   if playbill.performer is not Player2D:
     return false;
 

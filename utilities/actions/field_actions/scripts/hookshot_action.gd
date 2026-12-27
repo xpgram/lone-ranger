@@ -10,7 +10,7 @@ const _scene_hookshot_hitch_audio := preload('uid://crvt1l2upalb');
 @export var max_chain_tile_length := 4;
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   var first_spot := playbill.performer.grid_position + playbill.orientation;
   var first_spot_is_open := ActionUtils.place_is_traversable(first_spot, playbill.performer);
 
@@ -21,7 +21,7 @@ func can_perform(playbill: FieldActionPlaybill) -> bool:
   return first_spot_is_open and is_player_2d;
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   var actor := playbill.performer;
 
   var candidate_coords := ActionUtils.get_coordinate_line(playbill.performer.grid_position, playbill.orientation, max_chain_tile_length);

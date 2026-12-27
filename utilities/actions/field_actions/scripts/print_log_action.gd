@@ -2,11 +2,11 @@ class_name PrintLog_FieldAction
 extends FieldAction
 
 
-func can_perform(_playbill: FieldActionPlaybill) -> bool:
+func _can_perform(_playbill: FieldActionPlaybill) -> bool:
   return true;
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
-  print('Using %s at %s...' % [action_name, playbill.target_position]);
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
+  print('%s: Using %s at %s...' % [playbill.performer.name, action_name, playbill.target_position]);
 
   return true;

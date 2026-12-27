@@ -5,14 +5,14 @@ extends FieldAction
 const _raised_block_scene := preload('uid://c6rlkogh1433o');
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   return (
     not ActionUtils.place_is_obstructed(playbill.target_position)
     and ActionUtils.place_is_floor(playbill.target_position)
   );
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   ActionUtils.play_cast_animation(playbill.performer, playbill.orientation);
 
   var raised_block := _raised_block_scene.instantiate();

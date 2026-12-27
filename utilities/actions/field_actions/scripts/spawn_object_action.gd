@@ -12,13 +12,13 @@ const _scene_cast_audio := preload('uid://dje6ncwpv7kxg');
 var object_scene: PackedScene;
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   return (
     not ActionUtils.place_is_obstructed(playbill.target_position)
   );
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   ActionUtils.play_cast_animation(playbill.performer, playbill.orientation);
   AudioBus.play_audio_scene(_scene_cast_audio);
 

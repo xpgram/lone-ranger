@@ -5,7 +5,7 @@ extends FieldAction
 const _scene_cast_audio := preload('uid://gp5umbprfog6');
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   var target_entities := Grid.get_entities(playbill.target_position);
   var any_attackable_entity: bool = target_entities \
     .any(func (entity: GridEntity): return Component.has(entity, HealthComponent));
@@ -17,7 +17,7 @@ func can_perform(playbill: FieldActionPlaybill) -> bool:
   return any_attackable_entity and is_facing_target;
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   ActionUtils.play_attack_animation(playbill.performer, playbill.orientation);
   AudioBus.play_audio_scene(_scene_cast_audio);
 

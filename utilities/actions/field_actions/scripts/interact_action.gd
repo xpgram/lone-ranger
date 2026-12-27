@@ -36,7 +36,7 @@ extends FieldAction
 #   variable_time_cost every time.
 
 
-func can_perform(playbill: FieldActionPlaybill) -> bool:
+func _can_perform(playbill: FieldActionPlaybill) -> bool:
   var entities := Grid.get_entities(playbill.performer.faced_position);
 
   return entities.any(func (entity: GridEntity):
@@ -48,7 +48,7 @@ func can_perform(playbill: FieldActionPlaybill) -> bool:
   );
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   var interact_position := playbill.performer.faced_position;
   var entities := Grid.get_entities(interact_position);
   var interactive_idx := entities.find_custom(func (entity):

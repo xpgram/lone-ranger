@@ -5,13 +5,11 @@ extends FieldAction
 const _burn_audio_scene := preload('uid://x6flo6meb5s1');
 
 
-func can_perform(_playbill: FieldActionPlaybill) -> bool:
-  # [TODO] Does anything need to be checked here?
-  #  Seems everything is covered by the inventory/field_cursor systems.
+func _can_perform(_playbill: FieldActionPlaybill) -> bool:
   return true;
 
 
-func perform_async(playbill: FieldActionPlaybill) -> bool:
+func _perform_async(playbill: FieldActionPlaybill) -> bool:
   ActionUtils.play_cast_animation(playbill.performer, playbill.orientation);
   Events.one_shot_sound_emitted.emit(_burn_audio_scene);
 
