@@ -794,7 +794,6 @@ func _state_fall() -> void:
 ## triggering a revive at the last checkpoint.
 func _state_death() -> void:
   if not subsystem:
-    # [TODO] If this is a copy-player, it needs to queue_free. I'll think about this later.
     return;
 
   _busy_lock.lock("death_state");
