@@ -788,6 +788,8 @@ func _state_fall() -> void:
   _busy_lock.unlock("fall_state");
 
 
+# [TODO] This should have different behavior depending on is_controlled_copy status.
+# [TODO] Some of this functionality must be broken off into the GameManager observer.
 ## The death state handles death animations and resets some player systems before
 ## triggering a revive at the last checkpoint.
 func _state_death() -> void:
@@ -818,6 +820,7 @@ func _state_death() -> void:
   _busy_lock.unlock("death_state");
 
 
+# [TODO] Some of this functionality must be broken off into the GameManager observer.
 ## The sleep state handles sleep animations and resets some player systems before
 ## triggering a 'wake up' at the last checkpoint. [br]
 ##
