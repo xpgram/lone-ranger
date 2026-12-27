@@ -189,7 +189,7 @@ func _assemble_machine_states() -> void:
     PlayerState.new([
       _state_coyote_fall,
       _state_coyote_fall__exit,
-      _state_coyote_fall__move_input,
+      _state_coyote_fall__get_move_action,
     ]),
     PlayerState.new([
       _state_fall,
@@ -644,9 +644,7 @@ func _state_idle() -> void:
   trigger_idle_animation_state();
 
 
-# [TODO] For each get_input_action and get_move_action:
-#    Update to the new function signature.
-#    Filter some actions by is_controlled_copy() (ex: open_action_menu).
+# [TODO] Filter actions by is_controlled_copy via their own can_perform functions.
 
 func _state_idle__get_input_action(pressed_action: StringName, modifiers: Array[StringName]) -> FieldActionSchedule:
   var action_schedule := PlayerInputUtils.get_null_action(self);
@@ -738,12 +736,12 @@ func _state_coyote_fall__exit() -> void:
   _busy_lock.unlock("coyote_fall_state");
 
 
-func _state_coyote_fall__move_input(input_vector: Vector2i) -> void:
-  if input_vector + faced_direction != Vector2i.ZERO:
-    return;
+func _state_coyote_fall__get_move_action(input_vector: Vector2i, modifiers: Array[StringName]) -> FieldActionSchedule:
+  if input_vector + faced_direction == Vector2i.ZERO:
+    coyote_fall_recovered_result.emit(true);
+    _state_machine.switch_to(_state_idle);
 
-  coyote_fall_recovered_result.emit(true);
-  _state_machine.switch_to(_state_idle);
+  return PlayerInputUtils.get_null_action(self);
 
 
 ## The fall state is a transition state that handles the animation and effects of falling
