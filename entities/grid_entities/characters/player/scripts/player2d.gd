@@ -30,6 +30,7 @@ extends GridEntity
 # [TODO] Add a replay_saved_action() that is similar to _unhandled_input and
 #     _on_move_input, but takes its struct from the public store. Naturally, this method
 #     is for the player-copies.
+#     This may return a promise? That the TurnManager can await.
 
 
 # [TODO] Mockup for decoupling UI controls from the Player object:
