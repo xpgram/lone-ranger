@@ -746,7 +746,7 @@ func _state_coyote_fall__exit() -> void:
   _busy_lock.unlock("coyote_fall_state");
 
 
-func _state_coyote_fall__get_move_action(input_vector: Vector2i, modifiers: Array[StringName]) -> FieldActionSchedule:
+func _state_coyote_fall__get_move_action(input_vector: Vector2i, _modifiers: Array[StringName]) -> FieldActionSchedule:
   if input_vector + faced_direction == Vector2i.ZERO:
     coyote_fall_recovered_result.emit(true);
     _state_machine.switch_to(_state_idle);
