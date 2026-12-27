@@ -135,8 +135,8 @@ size_flags_horizontal = 3
 min_value = 1.0
 max_value = 512.0
 value = 8.0
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="Label2" type="Label" parent="VBoxContainer/Extras/PaintMode/HBoxContainer/HBoxContainer" unique_id=1297746738]
 layout_mode = 2
@@ -149,8 +149,8 @@ size_flags_horizontal = 3
 min_value = 1.0
 max_value = 512.0
 value = 8.0
-suffix = "px"
 select_all_on_focus = true
+suffix = "px"
 
 [node name="Dialogs" type="Node" parent="." unique_id=1253472814]
 
